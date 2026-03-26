@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>miniboardmarket — the world's first global fingerboard marketplace</title>
+  <meta name="description" content="Buy and sell fingerboards from top brands — Berlinwood, FlatFace, Blackriver, and more. Track prices, discover drops, and connect with the fingerboarding community." />
+  <meta property="og:title" content="miniboardmarket" />
+  <meta property="og:description" content="The world's first global fingerboard marketplace." />
+  <meta property="og:image" content="/og.png" />
+  <meta name="theme-color" content="#0e0e0e" />
+  <link rel="icon" href="/favicon.ico" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:       #0e0e0e;
+      --bg2:      #161616;
+      --bg3:      #1e1e1e;
+      --border:   #2a2a2a;
+      --text:     #f0ede8;
+      --text2:    #9a9690;
+      --text3:    #5a5856;
+      --green:    #22c55e;
+      --amber:    #f59e0b;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    /* ── NAV ── */
+    nav {
+      border-bottom: 1px solid var(--border);
+      padding: 0 24px;
+      height: 56px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      background: var(--bg);
+      z-index: 10;
+    }
+
+    .nav-logo {
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: -0.3px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 24px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 11px;
+      font-family: monospace;
+      color: var(--text2);
+      letter-spacing: 0.5px;
+      transition: color 0.15s;
+    }
+
+    .nav-links a:hover { color: var(--text); }
+
+    /* ── HERO ── */
+    .hero {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 80px 24px 100px;
+    }
+
+    .hero-tag {
+      font-size: 9px;
+      font-family: monospace;
+      color: var(--text3);
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+
+    .hero-title {
+      font-size: clamp(36px, 8vw, 72px);
+      font-weight: 700;
+      letter-spacing: -2px;
+      line-height: 1;
+      margin-bottom: 20px;
+    }
+
+    .hero-sub {
+      font-size: 15px;
+      color: var(--text2);
+      max-width: 420px;
+      line-height: 1.6;
+      margin-bottom: 48px;
+    }
+
+    .cta-group {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 24px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      transition: opacity 0.15s;
+      cursor: pointer;
+    }
+
+    .btn:hover { opacity: 0.85; }
+
+    .btn-primary {
+      background: var(--text);
+      color: var(--bg);
+    }
+
+    .btn-ghost {
+      border: 1px solid var(--border);
+      color: var(--text2);
+      background: var(--bg2);
+    }
+
+    /* ── FEATURES ── */
+    .features {
+      border-top: 1px solid var(--border);
+      padding: 80px 24px;
+      max-width: 960px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    .section-label {
+      font-size: 9px;
+      font-family: monospace;
+      color: var(--text3);
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      margin-bottom: 40px;
+      text-align: center;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+    }
+
+    .card-icon {
+      font-size: 24px;
+      margin-bottom: 12px;
+    }
+
+    .card-title {
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .card-desc {
+      font-size: 12px;
+      color: var(--text2);
+      line-height: 1.6;
+    }
+
+    /* ── BRANDS ── */
+    .brands {
+      border-top: 1px solid var(--border);
+      padding: 60px 24px;
+      text-align: center;
+    }
+
+    .brand-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+      max-width: 640px;
+      margin: 24px auto 0;
+    }
+
+    .brand-pill {
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      border-radius: 100px;
+      padding: 6px 14px;
+      font-size: 11px;
+      font-family: monospace;
+      color: var(--text2);
+    }
+
+    /* ── SELLER TIERS ── */
+    .tiers {
+      border-top: 1px solid var(--border);
+      padding: 80px 24px;
+      max-width: 960px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    .tier-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+    }
+
+    .tier-card {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      text-align: center;
+    }
+
+    .tier-emoji { font-size: 28px; margin-bottom: 8px; }
+    .tier-name { font-size: 13px; font-weight: 600; margin-bottom: 4px; }
+    .tier-sales { font-size: 10px; font-family: monospace; color: var(--text3); margin-bottom: 12px; }
+    .tier-perk { font-size: 11px; color: var(--text2); margin-bottom: 4px; }
+
+    .partner-banner {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+      margin-top: 16px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .partner-banner .amber { color: var(--amber); }
+
+    /* ── FOOTER ── */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 32px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: gap;
+      gap: 16px;
+    }
+
+    .footer-logo {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text2);
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 20px;
+      list-style: none;
+    }
+
+    .footer-links a {
+      font-size: 11px;
+      font-family: monospace;
+      color: var(--text3);
+      transition: color 0.15s;
+    }
+
+    .footer-links a:hover { color: var(--text); }
+
+    .green { color: var(--green); }
+
+    @media (max-width: 480px) {
+      .hero-title { letter-spacing: -1px; }
+      footer { flex-direction: column; align-items: flex-start; }
+      nav .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <span class="nav-logo">miniboardmarket</span>
+    <ul class="nav-links">
+      <li><a href="#features">Features</a></li>
+      <li><a href="#sellers">Sellers</a></li>
+      <li><a href="mailto:miniboardmarket@gmail.com">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <p class="hero-tag">Now available on iOS</p>
+    <h1 class="hero-title">miniboard<br>market</h1>
+    <p class="hero-sub">
+      The world's first global fingerboard marketplace. Buy and sell from top brands, track prices, and connect with the community.
+    </p>
+    <div class="cta-group">
+      <a href="#" class="btn btn-primary">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
+        Download on iOS
+      </a>
+      <a href="mailto:miniboardmarket@gmail.com" class="btn btn-ghost">Get in touch</a>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section class="features" id="features">
+    <p class="section-label">What's inside</p>
+    <div class="grid">
+      <div class="card">
+        <div class="card-icon">🛹</div>
+        <div class="card-title">Buy &amp; sell</div>
+        <div class="card-desc">List boards, trucks, wheels, obstacles, and accessories. Make offers, counter, and close deals.</div>
+      </div>
+      <div class="card">
+        <div class="card-icon">📈</div>
+        <div class="card-title">Price history</div>
+        <div class="card-desc">See what boards have sold for. Know the market before you buy or list.</div>
+      </div>
+      <div class="card">
+        <div class="card-icon">⏱</div>
+        <div class="card-title">Drops</div>
+        <div class="card-desc">Sellers schedule timed drops. Set a countdown and go live all at once.</div>
+      </div>
+      <div class="card">
+        <div class="card-icon">💬</div>
+        <div class="card-title">Messaging</div>
+        <div class="card-desc">Talk directly with sellers and buyers. Negotiate, ask questions, close deals in-app.</div>
+      </div>
+      <div class="card">
+        <div class="card-icon">🔔</div>
+        <div class="card-title">Price alerts</div>
+        <div class="card-desc">Watch a board and get notified the moment it drops below your target price.</div>
+      </div>
+      <div class="card">
+        <div class="card-icon">🛡</div>
+        <div class="card-title">Secure payments</div>
+        <div class="card-desc">Payments powered by Stripe. Sellers get paid directly to their bank after delivery.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BRANDS -->
+  <section class="brands">
+    <p class="section-label">Supported brands</p>
+    <div class="brand-list">
+      <span class="brand-pill">Blackriver</span>
+      <span class="brand-pill">Berlinwood</span>
+      <span class="brand-pill">FlatFace</span>
+      <span class="brand-pill">Yellowood</span>
+      <span class="brand-pill">Dynamic</span>
+      <span class="brand-pill">Teak Tuning</span>
+      <span class="brand-pill">Caramel</span>
+      <span class="brand-pill">Joycult</span>
+      <span class="brand-pill">YTrucks</span>
+      <span class="brand-pill">Prodigy</span>
+      <span class="brand-pill">Winkler</span>
+      <span class="brand-pill">Riptape</span>
+      <span class="brand-pill">Oak</span>
+      <span class="brand-pill">illPills</span>
+      <span class="brand-pill">Bloob</span>
+      <span class="brand-pill">Kraken</span>
+      <span class="brand-pill">+ more</span>
+    </div>
+  </section>
+
+  <!-- SELLER TIERS -->
+  <section class="tiers" id="sellers">
+    <p class="section-label">For sellers</p>
+    <div class="tier-grid">
+      <div class="tier-card">
+        <div class="tier-emoji">🥉</div>
+        <div class="tier-name">Bronze</div>
+        <div class="tier-sales">0+ sales</div>
+        <div class="tier-perk">Marketplace access</div>
+        <div class="tier-perk">Basic seller tools</div>
+      </div>
+      <div class="tier-card">
+        <div class="tier-emoji">🥈</div>
+        <div class="tier-name">Silver</div>
+        <div class="tier-sales">20+ sales</div>
+        <div class="tier-perk">Silver badge</div>
+        <div class="tier-perk">Increased buyer trust</div>
+      </div>
+      <div class="tier-card">
+        <div class="tier-emoji">🥇</div>
+        <div class="tier-name">Gold</div>
+        <div class="tier-sales">50+ sales</div>
+        <div class="tier-perk">Gold badge</div>
+        <div class="tier-perk">Priority in search</div>
+      </div>
+      <div class="tier-card">
+        <div class="tier-emoji">💎</div>
+        <div class="tier-name">Platinum</div>
+        <div class="tier-sales">100+ sales</div>
+        <div class="tier-perk">Platinum badge</div>
+        <div class="tier-perk">Featured placement</div>
+      </div>
+    </div>
+
+    <div class="partner-banner">
+      <div style="font-size:28px">⭐</div>
+      <div>
+        <div style="font-size:13px;font-weight:600;margin-bottom:4px">
+          Partner sellers — <span class="amber">3.5% fee</span>
+        </div>
+        <div style="font-size:12px;color:#9a9690;line-height:1.6">
+          High-volume sellers can apply for partner status. Pay just 3.5% instead of standard rates and get a partner badge on every listing.
+          Contact us to learn more.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <span class="footer-logo">miniboardmarket</span>
+    <ul class="footer-links">
+      <li><a href="/privacy-policy.html">Privacy Policy</a></li>
+      <li><a href="/terms.html">Terms of Service</a></li>
+      <li><a href="mailto:miniboardmarket@gmail.com">miniboardmarket@gmail.com</a></li>
+    </ul>
+  </footer>
+
+</body>
+</html>
